@@ -1,0 +1,13 @@
+/target/
+/package/
+node_modules/
+test-results/
+*.profraw
+*.openhome
+*.sqlite3
+*.log
+*.pem
+.env
+.DS_Store
+.idea/
+.vscode/

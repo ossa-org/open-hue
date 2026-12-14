@@ -1,0 +1,9 @@
+*
+!Cargo.toml
+!Cargo.lock
+!crates
+!web
+!open-home.json
+!LICENSE-MIT
+!LICENSE-APACHE
+!THIRD-PARTY-LICENSES.txt

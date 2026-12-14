@@ -1,0 +1,11 @@
+*                                         @sonquer
+
+/crates/infrastructure/                   @sonquer
+/crates/plugin/                           @sonquer
+/web/                                     @sonquer
+
+/docs/decisions/                          @sonquer
+/.github/                                 @sonquer
+/AGENTS.md                                @sonquer
+/MAINTAINERS.md                           @sonquer
+/LICENSE-*                                @sonquer

@@ -1,0 +1,17 @@
+{
+  "name": "open-hue",
+  "private": true,
+  "type": "module",
+  "license": "MIT OR Apache-2.0",
+  "packageManager": "pnpm@12.29.0",
+  "scripts": {
+    "test:e2e": "tsc --noEmit -p e2e && cargo build --release --locked -p open-hue-plugin -p open-hue-pretend && playwright test --config e2e/playwright.config.ts",
+    "licenses:check": "node scripts/licenses.mjs --check",
+    "licenses:update": "node scripts/licenses.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "typescript": "~7.0.2"
+  }
+}

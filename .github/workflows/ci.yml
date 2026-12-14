@@ -1,0 +1,100 @@
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  plugin:
+    name: Plugin (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Prepare Rust
+        run: |
+          rustup toolchain install stable --profile minimal --component clippy,rustfmt,llvm-tools
+          rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+          cache-bin: "false"
+      - run: cargo fmt --all --check
+      - run: cargo clippy --locked --workspace --all-targets -- -D warnings
+      - run: cargo test --locked --workspace
+      - name: Fail when too little is tested
+        if: runner.os == 'Linux'
+        run: |
+          cargo install --locked --version 0.8.7 cargo-llvm-cov
+          cargo llvm-cov --locked --workspace --fail-under-lines 92
+      - name: Check the licences
+        if: runner.os == 'macOS'
+        run: node scripts/licenses.mjs --check
+
+  whole-path:
+    name: Whole path
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: pnpm/action-setup@73e46992e05b19abd31f2f3c20e0e7370d762115 # v6.1.1
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: 26
+          package-manager-cache: false
+      - run: pnpm install --frozen-lockfile
+      - name: Prepare Rust
+        run: |
+          rustup toolchain install stable --profile minimal
+          rustup default stable
+      - uses: Swatinem/rust-cache@d1527c8f67ef9af357290475d4af4b0fab8f12e0 # v2.9.3
+        with:
+          save-if: ${{ github.event_name == 'push' }}
+          cache-bin: "false"
+      - run: pnpm exec playwright install --with-deps --only-shell chromium
+      - name: Fetch the newest Open Home
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          mkdir portal
+          gh release download --repo ossa-org/open-home --dir portal --pattern open-home-linux-x86_64.tar.gz --pattern SHA256SUMS
+          (cd portal && sha256sum --check --ignore-missing SHA256SUMS && tar -xzf open-home-linux-x86_64.tar.gz)
+      - run: pnpm test:e2e
+        env:
+          OPEN_HOME_PROGRAM: ${{ github.workspace }}/portal/bin/open-home
+          OPEN_HOME_WEB: ${{ github.workspace }}/portal/web
+      - name: Keep what a failed test saw
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: whole-path
+          path: test-results
+          retention-days: 7
+
+  passed:
+    name: Passed
+    if: always()
+    needs: [plugin, whole-path]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Fail unless every part passed
+        env:
+          RESULTS: ${{ toJSON(needs.*.result) }}
+        run: jq --exit-status 'length > 0 and all(. == "success")' <<< "$RESULTS"

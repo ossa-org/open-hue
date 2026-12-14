@@ -1,0 +1,49 @@
+[workspace]
+resolver = "3"
+members = [
+    "crates/domain",
+    "crates/app",
+    "crates/infrastructure",
+    "crates/plugin",
+    "crates/pretend",
+]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.94"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/ossa-org/open-hue"
+publish = false
+
+[workspace.dependencies]
+open-hue-domain = { path = "crates/domain" }
+open-hue-app = { path = "crates/app" }
+open-hue-infrastructure = { path = "crates/infrastructure" }
+open-hue-pretend = { path = "crates/pretend" }
+open-home-documents = { git = "https://github.com/ossa-org/open-home-sdk", tag = "v0.1.1" }
+open-home-plugin = { git = "https://github.com/ossa-org/open-home-sdk", tag = "v0.1.1" }
+async-trait = "0.1"
+futures = "0.3"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt", "rt-multi-thread", "net", "io-util", "time", "sync"] }
+tracing = "0.1"
+
+[workspace.lints.rust]
+unsafe_code = "forbid"
+missing_debug_implementations = "warn"
+
+[workspace.lints.clippy]
+all = { level = "warn", priority = -1 }
+dbg_macro = "deny"
+todo = "deny"
+unimplemented = "deny"
+print_stdout = "deny"
+print_stderr = "deny"
+
+[profile.release]
+strip = true
+lto = "fat"
+codegen-units = 1

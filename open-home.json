@@ -1,0 +1,11 @@
+{
+  "protocol": 1,
+  "id": "open-hue",
+  "name": "Open Hue",
+  "version": "0.1.0",
+  "openHome": "0.1.0",
+  "description": "Philips Hue lights, rooms, scenes and sensors, straight from the bridge",
+  "run": "bin/open-hue-plugin",
+  "view": true,
+  "metrics": ["lights_on", "bridges_connected"]
+}

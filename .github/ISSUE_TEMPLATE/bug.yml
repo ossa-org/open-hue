@@ -1,0 +1,37 @@
+name: Bug
+description: Something does not work as it should
+labels: [bug]
+body:
+  - type: textarea
+    id: happened
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you saw.
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Open Home and Open Hue
+      placeholder: Open Home 0.1.4, Open Hue 0.1.0
+    validations:
+      required: true
+  - type: input
+    id: bridge
+    attributes:
+      label: Bridge and software
+      description: From the Hue app, in the settings of the bridge.
+      placeholder: Hue Bridge v2 (BSB002), 1.65
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: From Open Home, the page of the plugin in the settings.
+      render: text
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data
+      options:
+        - label: I removed keys, addresses, ids of bridges and the names of people.
+          required: true

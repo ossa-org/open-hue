@@ -1,0 +1,15 @@
+name: Idea
+description: Something the plugin could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What you want to get done
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: How it could work
+      description: It has to work on the LAN, without an account or another app. A new widget starts with a drawing.

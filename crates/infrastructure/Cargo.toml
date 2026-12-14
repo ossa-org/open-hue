@@ -1,0 +1,32 @@
+[package]
+name = "open-hue-infrastructure"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+license.workspace = true
+repository.workspace = true
+
+[dependencies]
+open-hue-domain.workspace = true
+open-hue-app.workspace = true
+open-home-documents.workspace = true
+async-trait.workspace = true
+futures.workspace = true
+if-addrs = "0.16"
+mdns-sd = "0.23"
+reqwest = { version = "0.13", default-features = false, features = ["json", "rustls-no-provider", "stream"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+serde.workspace = true
+serde_json.workspace = true
+tokio.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+open-hue-app = { workspace = true, features = ["testing"] }
+open-hue-pretend.workspace = true
+axum = { version = "0.8", default-features = false }
+tokio = { workspace = true, features = ["test-util"] }
+
+[lints]
+workspace = true

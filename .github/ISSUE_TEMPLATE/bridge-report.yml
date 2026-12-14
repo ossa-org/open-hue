@@ -1,0 +1,40 @@
+name: Bridge report
+description: What works with your bridge and lights, also when everything does
+body:
+  - type: input
+    id: bridge
+    attributes:
+      label: Bridge and software
+      description: From the Hue app, in the settings of the bridge.
+      placeholder: Hue Bridge Pro (BSB003), 1.72
+    validations:
+      required: true
+  - type: input
+    id: lights
+    attributes:
+      label: Lights and sensors
+      description: Models and how many. Also lights of other makers behind the bridge.
+  - type: checkboxes
+    id: works
+    attributes:
+      label: What works
+      options:
+        - label: The bridge is found
+        - label: Pairing
+        - label: On, off and brightness
+        - label: Warmth
+        - label: Colors look the same on the screen and in the room
+        - label: Scenes
+        - label: A change in the Hue app shows up at once
+        - label: Sensors
+  - type: textarea
+    id: notes
+    attributes:
+      label: What does not, or looks odd
+  - type: checkboxes
+    id: private
+    attributes:
+      label: Private data
+      options:
+        - label: I removed keys, addresses, ids of bridges and the names of people.
+          required: true
