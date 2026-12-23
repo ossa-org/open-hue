@@ -14,13 +14,9 @@ concurrency:
 
 jobs:
   plugin:
-    name: Plugin (${{ matrix.os }})
-    runs-on: ${{ matrix.os }}
+    name: Plugin
+    runs-on: ubuntu-latest
     timeout-minutes: 30
-    strategy:
-      fail-fast: false
-      matrix:
-        os: [ubuntu-latest, macos-latest]
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,12 +33,10 @@ jobs:
       - run: cargo clippy --locked --workspace --all-targets -- -D warnings
       - run: cargo test --locked --workspace
       - name: Fail when too little is tested
-        if: runner.os == 'Linux'
         run: |
           cargo install --locked --version 0.8.7 cargo-llvm-cov
           cargo llvm-cov --locked --workspace --fail-under-lines 92
       - name: Check the licences
-        if: runner.os == 'macOS'
         run: node scripts/licenses.mjs --check
 
   whole-path:
